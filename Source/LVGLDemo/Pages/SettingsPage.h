@@ -53,6 +53,9 @@ typedef struct SettingsThemePage
 {
 	lv_obj_t* Handle;
 	lv_obj_t* Label;
+
+
+	ThemePage Themes[10];
 }SettingsThemePage;
 
 typedef struct SettingsDockPage

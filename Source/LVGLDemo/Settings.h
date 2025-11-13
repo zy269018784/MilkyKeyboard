@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "lvgl/lvgl.h"
-#include "ThemeSetting.h"
+
 #include "WallpaperSetting.h"
 #include "TimeSetting.h"
 #include "UpgradeSetting.h"
