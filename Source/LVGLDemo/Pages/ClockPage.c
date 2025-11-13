@@ -1,159 +1,30 @@
 ﻿#include "ClockPage.h"
-
+#include "LVGLDemo/Widgets/Widget.h"
 void CreateClockPage(ClockPage* Page, lv_obj_t* Parent)
 {
+    /*---------------------------------------------------------------------*/
     Page->Parent = Parent;
     /*---------------------------------------------------------------------*/
-    Page->Handle = lv_obj_create(Parent);
-    /*
-        设置位置和尺寸
-    */
-    lv_obj_set_size(Page->Handle, LV_PCT(100), LV_PCT(100)); // 全屏
-    /*
-        设置盒子模型
-    */
-    lv_obj_set_style_pad_all(Page->Handle, 0, 0);
-    lv_obj_set_style_border_width(Page->Handle, 0, 0);
-    lv_obj_set_style_margin_all(Page->Handle, 0, 0);
-    /*
-          设置背景颜色
-      */
-    lv_obj_set_style_bg_color(Page->Handle, lv_color_hex3(0x0F0), 0);
-    /*
-        设置radius
-    */
-    lv_obj_set_style_radius(Page->Handle, 0, 0);
-    /*
-        关闭滚动条
-    */
-    lv_obj_clear_flag(Page->Handle, LV_OBJ_FLAG_SCROLLABLE);
-    /*---------------------------------------------------------------------*/
-
+    Page->Handle = CreateBase(Parent, 0, 0, LV_PCT(100), LV_PCT(100), lv_color_hex3(0x0F0));
     /*---------------------------------------------------------------------*/
     /*
         开始按钮
     */
-    Page->start_button = lv_button_create(Page->Handle);
-    /*
-        设置位置和尺寸
-    */
-    Page->timer_start_button_postion = (Point2){ 420, 10 };
-    Page->timer_start_button_size = (Point2){ 50, 50 };
-    lv_obj_set_pos(Page->start_button, Page->timer_start_button_postion.x, Page->timer_start_button_postion.y);
-    lv_obj_set_size(Page->start_button, Page->timer_start_button_size.x, Page->timer_start_button_size.y);
-    /*
-        设置盒子模型
-    */
-    lv_obj_set_style_pad_all(Page->start_button, 0, 0);
-    lv_obj_set_style_border_width(Page->start_button, 0, 0);
-    lv_obj_set_style_margin_all(Page->start_button, 0, 0);
-    /*
-      设置背景颜色
-    */
-    lv_obj_set_style_bg_color(Page->start_button, lv_color_hex3(0x00F), 0);
-    /*
-        设置radius
-    */
+    Page->start_button = CreateButton(Page->Handle, 0, 0,  50, 50 , lv_color_hex3(0xF0F));
     lv_obj_set_style_radius(Page->start_button, 25, 0);
-    /*
-        关闭滚动条
-    */
-    lv_obj_clear_flag(Page->start_button, LV_OBJ_FLAG_SCROLLABLE);
     /*---------------------------------------------------------------------*/
     /*
         结束按钮
     */
-    Page->stop_button = lv_button_create(Page->Handle);
-    /*
-        设置位置和尺寸
-    */
-    Page->timer_stop_button_postion = (Point2){ 420, 10 };
-    Page->timer_stop_button_size = (Point2){ 50, 50 };
-    lv_obj_set_pos(Page->stop_button, Page->timer_stop_button_postion.x, Page->timer_stop_button_postion.y);
-    lv_obj_set_size(Page->stop_button, Page->timer_stop_button_size.x, Page->timer_stop_button_size.y);
-    /*
-        设置盒子模型
-    */
-    lv_obj_set_style_pad_all(Page->stop_button, 0, 0);
-    lv_obj_set_style_border_width(Page->stop_button, 0, 0);
-    lv_obj_set_style_margin_all(Page->stop_button, 0, 0);
-    /*
-      设置背景颜色
-    */
-    lv_obj_set_style_bg_color(Page->stop_button, lv_color_hex3(0xF0F), 0);
-    /*
-        设置radius
-    */
+    Page->stop_button = CreateButton(Page->Handle, 420, 10, 50, 50, lv_color_hex3(0xF00));
     lv_obj_set_style_radius(Page->stop_button, 25, 0);
-    /*
-        关闭滚动条
-    */
-    lv_obj_clear_flag(Page->stop_button, LV_OBJ_FLAG_SCROLLABLE);
-    /*---------------------------------------------------------------------*/
-    ///*
-    //    设置时间按钮
-    //*/
-    //Page->setting_time_button = lv_button_create(Page->Handle);
-    ///*
-    //    设置位置和尺寸
-    //*/
-    //Page->timer_setting_time_font_postion = (Point2){ 10, 350 };
-    //Page->timer_setting_time_font_size = (Point2){ 200, 50 };
-    //lv_obj_set_pos(Page->setting_time_button, Page->timer_setting_time_font_postion.x, Page->timer_setting_time_font_postion.y);
-    //lv_obj_set_size(Page->setting_time_button, Page->timer_setting_time_font_size.x, Page->timer_setting_time_font_size.y);
-    ///*
-    //    设置盒子模型
-    //*/
-    //lv_obj_set_style_pad_all(Page->setting_time_button, 0, 0);
-    //lv_obj_set_style_border_width(Page->setting_time_button, 0, 0);
-    //lv_obj_set_style_margin_all(Page->setting_time_button, 0, 0);
-    ///*
-    //  设置背景颜色
-    //*/
-    //lv_obj_set_style_bg_color(Page->setting_time_button, lv_color_hex3(0x000), 0);
-    ///*
-    //    设置radius
-    //*/
-    //lv_obj_set_style_radius(Page->setting_time_button, 0, 0);
-    ///*
-    //    关闭滚动条
-    //*/
-    //lv_obj_clear_flag(Page->setting_time_button, LV_OBJ_FLAG_SCROLLABLE);
     /*---------------------------------------------------------------------*/
     /*
         设置时间按钮标签
     */
-    Page->setting_time_button_label = lv_label_create(Page->Handle);
-    lv_label_set_text_static(Page->setting_time_button_label, "25:00");
-    /*
-        设置文本居中
-    */
+    Page->setting_time_button_label = CreateLabel(Page->Handle, 10, 400, 200, 50, "25:00", lv_color_hex3(0xF00));
     lv_obj_set_style_text_align(Page->setting_time_button_label, LV_TEXT_ALIGN_CENTER, 0);
-    /*
-        设置位置和尺寸
-    */
-    lv_obj_set_pos(Page->setting_time_button_label, 10, 400);
-    lv_obj_set_size(Page->setting_time_button_label, 200, 50);
-    /*
-        设置盒子模型
-    */
-    lv_obj_set_style_pad_all(Page->setting_time_button_label, 0, 0);
-    lv_obj_set_style_border_width(Page->setting_time_button_label, 0, 0);
-    lv_obj_set_style_margin_all(Page->setting_time_button_label, 0, 0);
-    /*
-      设置背景颜色
-    */
-    lv_obj_set_style_bg_color(Page->setting_time_button_label, lv_color_hex3(0xFFF), 0);
-    /*
-        设置radius
-    */
-    lv_obj_set_style_radius(Page->setting_time_button_label, 0, 0);
-    /*
-        关闭滚动条
-    */
-    lv_obj_clear_flag(Page->setting_time_button_label, LV_OBJ_FLAG_SCROLLABLE);
     /*---------------------------------------------------------------------*/
-
 
     CreateClockPageTimeUp(Page, Parent);
 }

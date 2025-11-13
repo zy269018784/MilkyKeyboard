@@ -44,13 +44,15 @@ typedef struct Application
 	lv_obj_t* ButtonClock;
 	lv_obj_t* ButtonSystemInfo;
 	lv_obj_t* ButtonSetting;
-
+	/*
+		当前主题
+	*/
 	Theme CurrentTheme;
 
-	ThemePage PageTheme;
-	SystemInfoPage PageSystemInfo;
-	ClockPage PageClock;
+	//ThemePage PageTheme;
 	MusicPage PageMusic;
+	ClockPage PageClock;
+	SystemInfoPage PageSystemInfo;
 	SettingsPage PageSettings;
 	int CurrentPage;
 }Application;
@@ -63,6 +65,9 @@ extern "C"
 	Application* CreateApplication();
 	void ShowPage(Application* App, int index);
 	void Run(struct Application* App);
+
+	Application* CreateApplication2();
+	void Run2(struct Application* App);
 #ifdef __cplusplus
 }
 #endif

@@ -4,18 +4,28 @@
 #include "ThemePage.h"
 #include "WallpapperPage.h"
 
-#define SettingHomePageNum 0
-#define ThemePageNum 1
-#define WallpaperPageNum 2
+//#define SettingHomePageNum		0
+//#define ThemePageNum			1
+//#define WallpaperPageNum		2
+//#define ThemePageNum			3
+//#define DockPageNum				4
+//#define ClockPageNum			5
+//#define OtherPageNum			6
+//#define UpdatePageNum			7
 
+typedef enum {
+	SETTING_HOME_PAGE_NUM = 0,
+	THEME_PAGE_NUM = 1,
+	WALLPAPER_PAGE_NUM = 2,
+	DOCK_PAGE_NUM = 3,
+	CLOCK_PAGE_NUM = 4,
+	OTHER_PAGE_NUM = 5,
+	UPDATE_PAGE_NUM = 6
+}SettingPageNumber;
 
-typedef struct SettingsPage
+typedef struct SettingsHomePage
 {
-	lv_obj_t* Parent;
-
 	lv_obj_t* Handle;
-	lv_obj_t* HomePageHandle;
-	lv_obj_t* SubPageHandle;
 
 	lv_obj_t* ButtonWallpapper;
 	lv_obj_t* ButtonTheme;
@@ -31,11 +41,62 @@ typedef struct SettingsPage
 	lv_obj_t* LabelOther;
 	lv_obj_t* LabelUpdate;
 
+}SettingsHomePage;
 
+typedef struct SettingsWallpapperPage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsWallpapperPage;
 
-	ThemePage ThemeSettingPage;
-	WallpapperPage WallpapperSettingPage;
+typedef struct SettingsThemePage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsThemePage;
+
+typedef struct SettingsDockPage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsDockPage;
+
+typedef struct SettingsClockPage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsClockPage;
+
+typedef struct SettingsOtherPage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsOtherPage;
+
+typedef struct SettingsUpdatePage
+{
+	lv_obj_t* Handle;
+	lv_obj_t* Label;
+}SettingsUpdatePage;
+
+typedef struct SettingsPage
+{
+	lv_obj_t* Parent;
+
+	lv_obj_t* Handle;
+
+	SettingsHomePage PageHome;
+	SettingsWallpapperPage PageWallpapper;
+	SettingsThemePage PageTheme;
+	SettingsDockPage PageDock;
+	SettingsClockPage PageClock;
+	SettingsOtherPage PageOther;
+	SettingsUpdatePage PageUpdate;
+
+	//ThemePage ThemeSettingPage;
+	//WallpapperPage WallpapperSettingPage;
 }SettingsPage;
+
 
 #ifdef __cplusplus
 extern "C"
